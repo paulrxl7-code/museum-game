@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muséum — Devinez où et quand</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="start-screen" class="screen">
+  <h1>🏛️ Muséum</h1>
+  <p class="subtitle">12 œuvres. 5000 ans d'histoire.</p>
+  <p class="rules">
+    Pour chaque œuvre, devinez <strong>où</strong> elle a été créée en plaçant un pin
+    sur la carte, et <strong>quand</strong> en choisissant une date sur la frise
+    chronologique. Plus vous êtes proche, plus vous marquez de points.
+  </p>
+  <p class="best-score" id="best-score"></p>
+  <button id="btn-start">Jouer</button>
+</div>
+
+<div id="game-screen" class="screen hidden">
+  <header>
+    <div class="progress" id="progress">Œuvre 1 / 12</div>
+    <div class="score-live" id="score-live">0 pt</div>
+  </header>
+
+  <div class="round">
+    <div class="artwork">
+      <img id="artwork-img" src="" alt="Œuvre à identifier">
+    </div>
+
+    <div class="controls">
+      <div class="panel">
+        <h3>1. Où ?</h3>
+        <p class="hint" id="map-hint">Cliquez sur la carte pour placer votre pin</p>
+        <div id="map"></div>
+      </div>
+
+      <div class="panel">
+        <h3>2. Quand ?</h3>
+        <div class="timeline">
+          <input type="range" id="year-slider" min="-3000" max="2000" step="10" value="1500">
+          <div class="timeline-labels">
+            <span>-3000</span><span>0</span><span>2000</span>
+          </div>
+        </div>
+        <div class="year-display" id="year-display">an 1500</div>
+        <button id="btn-validate" disabled>Valider ma réponse</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="reveal" class="reveal hidden">
+    <div class="reveal-map-wrap"><div id="reveal-map"></div></div>
+    <div class="reveal-info">
+      <h2 id="reveal-title"></h2>
+      <p id="reveal-answer"></p>
+      <p id="reveal-desc"></p>
+      <div class="reveal-scores">
+        <div><span id="reveal-loc-score">0</span><small>lieu</small></div>
+        <div><span id="reveal-time-score">0</span><small>époque</small></div>
+        <div><span id="reveal-total-score">0</span><small>total</small></div>
+      </div>
+      <button id="btn-next">Œuvre suivante →</button>
+    </div>
+  </div>
+</div>
+
+<div id="end-screen" class="screen hidden">
+  <h1>Partie terminée !</h1>
+  <div class="final-score"><span id="final-score">0</span><small>/ 12 000 pts</small></div>
+  <p id="final-message"></p>
+  <table id="summary"></table>
+  <button id="btn-replay">Rejouer</button>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/data.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
