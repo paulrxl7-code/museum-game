@@ -63,6 +63,7 @@ function makeMap(elId, center) {
 
 let map = null;
 let marker = null;
+let revealMap = null;
 
 function startGame() {
   deck = shuffle(OEUVRES);
@@ -144,7 +145,10 @@ function validate() {
 
   $("score-live").textContent = `${totalScore} pt${totalScore > 1 ? "s" : ""}`;
 
-  const revealMap = makeMap("reveal-map", [(guess.lat + oeuvre.lat) / 2, (guess.lon + oeuvre.lon) / 2]);
+  if (revealMap) {
+    revealMap.remove();
+  }
+  revealMap = makeMap("reveal-map", [(guess.lat + oeuvre.lat) / 2, (guess.lon + oeuvre.lon) / 2]);
   L.marker([oeuvre.lat, oeuvre.lon], {
     icon: L.divIcon({ className: "", html: '<div style="font-size:26px">📍</div>', iconSize: [26, 26], iconAnchor: [13, 26] }),
   }).addTo(revealMap).bindTooltip("Réponse");
